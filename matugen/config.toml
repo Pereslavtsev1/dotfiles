@@ -1,3 +1,6 @@
+[config]
+reload_apps = false
+
 [templates.btop]
 input_path = "~/.config/matugen/templates/btop.theme"
 output_path = "~/.config/btop/themes/matugen.theme"
@@ -9,3 +12,12 @@ output_path = "~/.local/share/warp-terminal/themes/matugen.yaml"
 [templates.nvim]
 input_path = "~/.config/matugen/templates/nvim-colors.lua.template"
 output_path = "~/.config/nvim/matugen_colors.lua"
+
+[templates.foot]
+input_path  = '~/.config/matugen/templates/foot-colors.ini'
+output_path = '~/.config/matugen/generated/foot-colors.ini'
+post_hook   = '''
+  pkill -SIGUSR1 foot
+  ln -nfs "$HOME/.config/matugen/generated/foot-colors.ini" "$HOME/.config/foot/foot-colors.ini"
+  touch "$HOME/.config/foot/foot.ini" || :
+'''
