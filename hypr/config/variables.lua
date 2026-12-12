@@ -1,2 +1,2 @@
 mainMod = "ALT"
-terminal = "warp-terminal"
+terminal = "foot"
